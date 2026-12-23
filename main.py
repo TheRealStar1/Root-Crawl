@@ -1,3 +1,5 @@
+from item import *
+
 from pathlib import Path
 import os, time
 
@@ -33,7 +35,11 @@ class Player:
         self.damage = 20
         self.is_alive = True
 
-        self.inventory = []
+        self.inventory = {
+            "sword": Weapon("sword", 15),
+            "shield": Armor("shield", 10),
+            "health_potion": Potion("health_potion", 50)
+        }
 
     def take_damage(self, amount):
                 self.health -= amount
@@ -114,5 +120,14 @@ if __name__ == "__main__":
                     player.current_room = player.current_room.parent
                     clear()
                     print(f"Entered {player.current_room.name}")
+            case "use":
+                if len(player_command) > 1 and player_command[1] in player.inventory and player.inventory[player_command[1]].typ == "potion":
+                    item = player.inventory[player_command[1]]
+                    item.use(player)
+            case "equip":
+                if len(player_command) > 1 and player_command[1] in player.inventory and player.inventory[player_command[1]].typ in ["weapon", "armor"]:
+                    item = player.inventory[player_command[1]]
+                    item.equip(player)
+
             case _:
                 print("That is not a valid command.")
