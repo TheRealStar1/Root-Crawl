@@ -25,17 +25,22 @@ class Enemy:
             self.is_alive = False
 
 class Player:
+
     def __init__(self, start_room):
         self.current_room = start_room
         self.health = 200
+        self.defense = 0
         self.damage = 20
         self.is_alive = True
+
+        self.inventory = []
 
     def take_damage(self, amount):
                 self.health -= amount
                 
                 if self.health <= 0:
                     self.is_alive = False
+
     def dead(self):
         print("You are dead.")
         
@@ -46,6 +51,7 @@ class Player:
             print(f"Entered {player_command[1]}:")
         else:
             print("That is not a valid exit.")
+
 
 class Room:
     def __init__(self, path, parent=None, name=None):
