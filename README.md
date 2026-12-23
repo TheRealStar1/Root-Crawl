@@ -37,11 +37,11 @@ The game starts in the included `test_dungeon` folder, so you can try it out saf
 - [x] Rooms and exits built from real folders
 - [x] Moving between rooms
 - [x] `back` command to leave a room
-- [ ] tab completion for commands
 - [ ] Turn-based combat (file size = health, file type = enemy type)
 - [ ] Loot, inventory and levels
 - [ ] Boss per room (largest file)
 - [ ] Save games and a room map
+- [ ] tab completion for commands
 - [ ] Load rooms only when entered, so large folders work
 
 ## Known limitations
